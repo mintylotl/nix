@@ -2,6 +2,7 @@
   systemd = {
     services = {
       mounts = {
+        enable = false;
         wantedBy = [ "multi-user.target" ];
         description = "Drives and Volume Mounter";
         path = [ pkgs.util-linux pkgs.coreutils ];
