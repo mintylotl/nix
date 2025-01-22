@@ -13,6 +13,19 @@
           ProtectSystem = false;
         };
       };
+
+      sys-init = {
+        enable = true;
+        wantedBy = [ "multi-user.target" ];
+        description = "System Initializer";
+        path = [ pkgs.util-linux pkgs.coreutils ];
+
+        serviceConfig = {
+          ExecStart = "${pkgs.bash}/bin/bash /system/scripts/init.sh";
+          ProtectHome = false;
+          ProtectSystem = false;
+        };
+      };
     };
   };
   services.udisks2.enable = true;
