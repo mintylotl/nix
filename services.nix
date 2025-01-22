@@ -19,7 +19,7 @@
 	after = [ "mounts.service" ];
         wantedBy = [ "multi-user.target" ];
         description = "System Initializer";
-        path = [ pkgs.util-linux pkgs.coreutils ];
+        path = [ pkgs.util-linux pkgs.coreutils pkgs.kmod ];
 
         serviceConfig = {
           ExecStart = "${pkgs.bash}/bin/bash /system/scripts/init.sh";
