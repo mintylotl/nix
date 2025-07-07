@@ -16,7 +16,7 @@
 
       sys-init = {
         enable = true;
-	after = [ "mounts.service" ];
+        #after = [ "mounts.service" ];
         wantedBy = [ "multi-user.target" ];
         description = "System Initializer";
         path = [ pkgs.util-linux pkgs.coreutils pkgs.kmod ];
