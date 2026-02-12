@@ -1,20 +1,14 @@
-{ pkgs_unst, pkgs, config, lib, inputs, ... }:
+{ pkgs_unst, pkgs, config, lib, prism, ... }:
 let
   paks = pkgs_unst;
   py = paks.python312Packages;
 
 in {
   nixpkgs.overlays = [
-    inputs.prism.overlays.default
     (final: prev: {
-      umu = inputs.umuProton.packages.${pkgs.system}.umu.override {
-        version = inputs.umuProton.shortRev;
-        truststore = true;
-        cbor2 = true;
-      };
+      prismlauncherCracked = prism.packages.${pkgs.system}.prismlauncher;
     })
   ];
-
   environment.systemPackages = with paks; [
     # General
     neofetch
@@ -57,7 +51,7 @@ in {
 
     #OVMF
     #qemu_full
-    pkgs.umu
+    pkgs.umu-launcher
 
     cowsay
     kittysay
@@ -89,6 +83,7 @@ in {
 
     lutris
     protontricks
+    pkgs.prismlauncherCracked
 
     fd
     ripgrep

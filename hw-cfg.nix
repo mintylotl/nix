@@ -13,6 +13,24 @@
   boot.kernelModules = [ "kvm-intel" ];
 
   hardware.firmware = [ pkgs.firmwareLinuxNonfree ];
+  hardware.bluetooth = {
+    enable = true;
+    settings = {
+      General = {
+        Experimental = true;
+        fastConnectable = true;
+      };
+      Policy = {
+        AutoEnable = true;
+      };
+    };
+    input = {
+      General = {
+        ClassicBondedOnly = false;
+	IdleTimeout = 30;
+      };
+    };
+  };
 
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/076b45ce-1dce-48a3-b2d6-487e1437155b";

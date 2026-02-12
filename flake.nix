@@ -6,13 +6,13 @@
     trusted-users = [ "root" "panda" ];
     max-jobs = 1;
     max-substitution-jobs = 1;
-    cores = 1;
+    cores = 3;
   };
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
     nixpkgs_unstable = { url = "github:nixos/nixpkgs?ref=nixos-unstable"; };
-    nixpkgs = { url = "github:nixos/nixpkgs?ref=nixos-25.05"; };
+    nixpkgs = { url = "github:nixos/nixpkgs?ref=nixos-25.11"; };
 
     home-manager = {
       url = "github:nix-community/home-manager?ref=release-25.05";
@@ -23,14 +23,9 @@
       url = "github:mintylotl/prismcrack";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    umuProton = {
-      url =
-        "github:Open-Wine-Components/umu-launcher?dir=packaging/nix";
-    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs_unstable, home-manager, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs_unstable, home-manager, prism, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -56,6 +51,7 @@
           specialArgs = {
             inherit inputs;
             inherit pkgs_unst;
+	    inherit prism;
           };
         };
       };

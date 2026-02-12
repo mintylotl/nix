@@ -50,9 +50,22 @@ in
 
       grub = {
         enable = true;
-        grub.efiSupport = true;
-        grub.useOSProber = true;
-        grub.installAsRemovable = true;
+        efiSupport = true;
+        useOSProber = false;
+        efiInstallAsRemovable = true;
+	
+	device = "nodev";
+	#devices = [ "/dev/disk/by-uuid/076b45ce-1dce-48a3-b2d6-487e1437155b" ];
+
+	extraEntries = ''
+	  # Windows 10 Entry
+	  menuentry "Michaelsoft Bindows 10" {
+	    insmod fat
+	    search --no-floppy --fs-uuid --set=root 4796-24D2
+	    
+	    chainloader /hidden/Microsoft/Boot/bootmgfw.efi
+	  }
+	'';
       };
     };
     kernelPackages = pkgs.linuxPackages;
@@ -67,18 +80,26 @@ in
       "nvidiafb"
     ];
   };
+	
+  # Openssh
+  services.openssh = {
+    settings.PermitRootLogin = "yes";
+  };
 
   # NETWORKING
-  networking.networkmanager.enable = true;
-  networking.firewall.enable = false;
 
   networking.hostName = "banana";
   networking.hosts = {
     "127.0.0.1" = [ "localhost" ];
   };
 
-  networking.wireless.enable = false;
-  networking.dhcpcd.enable = false;
+  networking = {
+    wireless.enable = false;
+    dhcpcd.enable = false;
+    nftables.enable = true;
+    networkmanager.enable = true;
+    firewall.enable = false;
+  };
 
   time.timeZone = "Africa/Johannesburg";
 
@@ -167,20 +188,21 @@ in
   security.polkit = {
     enable = true;
     extraConfig = ''
-      polkit.addRule(function (action, subject) {
-        let ids = [
-          "com.feralinteractive.GameMode.cpu-helper"
-          "com.feralinteractive.GameMode.governor-helper"
-          "com.feralinteractive.GameMode.gpu-helper"
-          "com.feralinteractive.GameMode.procsys-helper"
-          "com.freedesktop.policykit.exec"
+polkit.addRule(function (action, subject) {
+        if ([
+          "org.freedesktop.policykit.exec",
+          "com.feralinteractive.GameMode.cpu-helper",
+          "com.feralinteractive.GameMode.gpu-helper",
+          "com.feralinteractive.GameMode.procsys-helper",
+          "com.feralinteractive.GameMode.governor-helper",
+          "org.freedesktop.RealtimeKit1.acquire-real-time",
+          "org.xfce.thunar",
           "org.kde.ksysguard.processlisthelper.renice"
-        ];
-        if (ids.indexOf(action.id) !== -1 && subject.isInGroup("nicy")) {
+        ].indexOf(action.id) !== -1 && subject.isInGroup("nicely")) {
           return polkit.Result.YES;
-        };
+        }
       });
-    '';
+      '';
   };
 
   security.pam.loginLimits = [
