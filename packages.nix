@@ -3,13 +3,13 @@ let
   paks = pkgs_unst;
   py = paks.python312Packages;
 
-  #custom-sddm-theme = pkgs.sddm-astronaut.override {
- # 	embeddedTheme = "hyprland_kath";
-#	themeConfig = {
-#		Background = "${./resources/bg/sddm-lock.jpg}";
-#		FontSize = "12";
-#	};
-#  };
+  custom-sddm-theme = pkgs.sddm-astronaut.override {
+ 	embeddedTheme = "hyprland_kath";
+	themeConfig = {
+		Background = "${./resources/bg/sddm-lock.jpg}";
+		FontSize = "12";
+	};
+  };
 
 in {
   nixpkgs = 
@@ -17,7 +17,7 @@ in {
   overlays = [
     (final: prev: {
       prismlauncherCracked = prism.packages.${pkgs.system}.prismlauncher;
-      #sddm-astronaut = custom-sddm-theme;
+      sddm-astronaut = custom-sddm-theme;
     })
   ];
   config = {
