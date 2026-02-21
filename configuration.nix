@@ -57,20 +57,20 @@ in
 	device = "nodev";
 	#devices = [ "/dev/disk/by-uuid/076b45ce-1dce-48a3-b2d6-487e1437155b" ];
 
-	extraEntries = ''
-	  # Windows 10 Entry
-	  menuentry "Michaelsoft Bindows 10" {
-	    insmod fat
-	    search --no-floppy --fs-uuid --set=root 4796-24D2
-	    
-	    chainloader /hidden/Microsoft/Boot/bootmgfw.efi
-	  }
-	'';
+	#extraEntries = ''
+	#  # Windows 10 Entry
+	#  menuentry "Michaelsoft Bindows 10" {
+	#    insmod fat
+	#    search --no-floppy --fs-uuid --set=root 4796-24D2
+	#    
+	#    chainloader /hidden/Microsoft/Boot/bootmgfw.efi
+	#  }
+	#'';
       };
     };
     kernelPackages = pkgs.linuxPackages;
 
-    kernelParams = [ "module_blacklist=amdgpu" ];
+    kernelParams = [ "module_blacklist=amdgpu" "intel_pstate=active" ];
     blacklistedKernelModules = [
       "nouveau"
       "nvidia"
@@ -79,6 +79,10 @@ in
       "nvidia_modeset"
       "nvidiafb"
     ];
+
+    kernel.sysctl = {
+      "vm.swappiness" = 10;
+    };
   };
 	
   # Openssh
@@ -188,7 +192,7 @@ in
   security.polkit = {
     enable = true;
     extraConfig = ''
-polkit.addRule(function (action, subject) {
+    polkit.addRule(function (action, subject) {
         if ([
           "org.freedesktop.policykit.exec",
           "com.feralinteractive.GameMode.cpu-helper",
@@ -197,12 +201,12 @@ polkit.addRule(function (action, subject) {
           "com.feralinteractive.GameMode.governor-helper",
           "org.freedesktop.RealtimeKit1.acquire-real-time",
           "org.xfce.thunar",
-          "org.kde.ksysguard.processlisthelper.renice"
+          "org.kde.ksysguard.processlisthelper.renice",
         ].indexOf(action.id) !== -1 && subject.isInGroup("nicely")) {
           return polkit.Result.YES;
         }
       });
-      '';
+    '';
   };
 
   security.pam.loginLimits = [

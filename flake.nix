@@ -15,7 +15,7 @@
     nixpkgs = { url = "github:nixos/nixpkgs?ref=nixos-25.11"; };
 
     home-manager = {
-      url = "github:nix-community/home-manager?ref=release-25.05";
+      url = "github:nix-community/home-manager?ref=release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

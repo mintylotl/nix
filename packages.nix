@@ -3,13 +3,28 @@ let
   paks = pkgs_unst;
   py = paks.python312Packages;
 
+  #custom-sddm-theme = pkgs.sddm-astronaut.override {
+ # 	embeddedTheme = "hyprland_kath";
+#	themeConfig = {
+#		Background = "${./resources/bg/sddm-lock.jpg}";
+#		FontSize = "12";
+#	};
+#  };
+
 in {
-  nixpkgs.overlays = [
+  nixpkgs = 
+  {
+  overlays = [
     (final: prev: {
       prismlauncherCracked = prism.packages.${pkgs.system}.prismlauncher;
+      #sddm-astronaut = custom-sddm-theme;
     })
   ];
-  environment.systemPackages = with paks; [
+  config = {
+  	permittedInsecurePackages = [ "intel-media-sdk-23.2.2" ];
+  };
+  };
+  environment.systemPackages = with pkgs; [
     # General
     neofetch
     zip
@@ -23,6 +38,7 @@ in {
     less
 
     pkgs.anki-bin
+    #pkgs.sddm-astronaut
 
     xorg.xorgserver
     xorg.xrandr
@@ -41,7 +57,6 @@ in {
     xorg.xinit
     unrar
     alsa-tools
-    ark
 
     # Project Zomboid
     dwarfs
@@ -83,6 +98,8 @@ in {
 
     lutris
     protontricks
+
+    # PrismLauncher Cracked
     pkgs.prismlauncherCracked
 
     fd
@@ -92,8 +109,6 @@ in {
     # QT
     qimgv
 
-    # PrismLauncher Cracked
-    pkgs.prismlauncher
 
     # Python
     #System
@@ -139,14 +154,11 @@ in {
 
     # Icon_Themes
     adwaita-icon-theme
-    breeze-gtk
-    breeze-icons
     papirus-icon-theme
   ];
 
   programs.obs-studio = {
     enable = true;
-    plugins = [ pkgs.obs-studio-plugins.wlrobs ];
   };
 
   programs.dconf.enable = true;
@@ -180,7 +192,7 @@ in {
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-cjk-sans
-    noto-fonts-emoji
+    noto-fonts-color-emoji
     fira-code
     fira-code-symbols
     proggyfonts
