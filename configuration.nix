@@ -209,14 +209,17 @@ in
     '';
   };
 
-  security.pam.loginLimits = [
-    {
-      domain = "@nicy";
-      type = "-";
-      item = "nice";
-      value = -16;
-    }
-  ];
+  security = {
+    pam.loginLimits = [
+      {
+        domain = "@nicy";
+        type = "-";
+        item = "nice";
+        value = -16;
+      }
+    ];
+    pki.certificateFiles = [ ./resources/certs/ca/cabbage.crt ];
+  };
 
   environment.variables = {
     NIX_CONF_DIR = "/etc/nixos";
