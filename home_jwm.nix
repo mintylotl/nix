@@ -11,7 +11,7 @@ let
 in
 {
   home.username = "jwm";
-  home.homeDirectory = "/home/jwm";
+  home.homeDirectory = lib.mkForce "/home/jwm";
   home.preferXdgDirectories = true;
   home.enableNixpkgsReleaseCheck = false;
 

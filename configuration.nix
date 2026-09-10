@@ -107,6 +107,7 @@ in
   networking.hostName = "banana";
   networking.hosts = {
     "127.0.0.1" = [ "localhost" ];
+    "11.0.0.2" = [ "vault.tld" "jellyfin.srv" ];
   };
 
   networking = {
@@ -123,7 +124,7 @@ in
     enable = true;
     extraRules = [
       {
-        users = [ "panda" ];
+        users = [ "panda" "jwm" ];
         commands = [
           {
             command = "/system/scripts/mounts.sh";
@@ -157,23 +158,39 @@ in
   # Groups
   users.groups = {
     panda = { };
+    jwm = { };
     pulse = { };
     nm-openconnect = { };
     nicy = { };
   };
   # Users
-  users.users.panda = {
-    isNormalUser = true;
-    home = "/home/panda";
-    group = "panda";
-    extraGroups = [
-      "wheel"
-      "realtime"
-      "nicy"
-      "audio"
-    ];
-    linger = false;
-    homeMode = "711";
+  users.users = {
+    panda = {
+      isNormalUser = true;
+      home = "/home/panda";
+      group = "panda";
+      extraGroups = [
+        "wheel"
+        "realtime"
+        "nicy"
+        "audio"
+      ];
+      linger = false;
+      homeMode = "711";
+    };
+    jwm = {
+      isNormalUser = true;
+      home = "/home/jwm";
+      group = "jwm";
+      extraGroups = [
+        "wheel"
+        "realtime"
+        "nicy"
+        "audio"
+      ];
+      linger = false;
+      homeMode = "711";
+    };
   };
 
   # Sound
@@ -239,7 +256,7 @@ in
     LIBVA_DRIVER_NAME = "iHD";
     MESA_LOADER_DRIVER_OVERRIDE = "iris";
 
-    VK_ICD_FILENAMES = "${pkgs.mesa}/share/vulkan/icd.d/intel_icd.x86_64.json";
+    #VK_ICD_FILENAMES = "${pkgs.mesa}/share/vulkan/icd.d/intel_icd.x86_64.json";
   };
   system.stateVersion = "24.05";
 }
