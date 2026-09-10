@@ -26,6 +26,12 @@ in
     extraOptions = "experimental-features = nix-command flakes";
     settings = {
       trusted-users = [ "panda" ];
+      substituters = [ 
+      "http://11.0.0.2:32999"
+      "https://cache.nixos.org"
+      ];
+      
+      extra-trusted-public-keys = [ "priv-store:MtGbDlqRfc9d/YJelbP1EonSU64ABKVWJUMOcv5lmbs=" ];
     };
 
     optimise = {
@@ -68,9 +74,13 @@ in
 	#'';
       };
     };
-    kernelPackages = pkgs.linuxPackages;
+    kernelPackages = pkgs.linuxPackages_xanmod;
 
-    kernelParams = [ "module_blacklist=amdgpu" "intel_pstate=active" ];
+    kernelParams = [ 
+      "module_blacklist=amdgpu"
+      "intel_pstate=active"
+      "nvme_core.default_ps_max_latency_us=0"
+    ];
     blacklistedKernelModules = [
       "nouveau"
       "nvidia"
@@ -82,6 +92,8 @@ in
 
     kernel.sysctl = {
       "vm.swappiness" = 10;
+      "vm.page-cluster" = 0;
+      "vm.watermark_boost_factor" = 0;
     };
   };
 	

@@ -1,6 +1,6 @@
 { pkgs_unst, pkgs, config, lib, prism, ... }:
 let
-  paks = pkgs_unst;
+  paks = pkgs;
   py = paks.python312Packages;
 
   custom-sddm-theme = pkgs.sddm-astronaut.override {
@@ -156,6 +156,10 @@ in {
     adwaita-icon-theme
     papirus-icon-theme
   ];
+	
+  programs.fuse = {
+    userAllowOther = true;
+  };
 
   programs.obs-studio = {
     enable = true;

@@ -8,7 +8,7 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "iwlwifi" "ahci" "usb_storage" "usbhid" "sd_mod" "sr_mod" "rtsx_pci_sdmmc" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "iwlwifi" "ahci" "usb_storage" "usbhid" "sd_mod" "sr_mod" "rtsx_pci_sdmmc" "nvme" "vmd" ];
   boot.initrd.kernelModules = [ "iwlwifi" ];
   boot.kernelModules = [ "kvm-intel" ];
 
@@ -33,25 +33,26 @@
   };
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/076b45ce-1dce-48a3-b2d6-487e1437155b";
+    { 
+      device = "/dev/disk/by-uuid/076b45ce-1dce-48a3-b2d6-487e1437155b";
       fsType = "btrfs";
       options = [ "subvol=@nix" ];
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/4796-24D2";
+    { 
+      device = "/dev/disk/by-uuid/4796-24D2";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
     };
 
   hardware.enableAllFirmware = true;
 
-	
   zramSwap = {
-    enable = true;
-    algorithm = "lz4";
-    memoryPercent = 12;
-    priority = 10;
+    enable = false;
+    algorithm = "zstd";
+    memoryMax = 0;
+    priority = 100;
   };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

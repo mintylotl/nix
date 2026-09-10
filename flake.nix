@@ -7,6 +7,9 @@
     max-jobs = 1;
     max-substitution-jobs = 1;
     cores = 3;
+
+    extra-substituters = [ "http://11.0.0.2:32999" ];
+    extra-trusted-public-keys = [ "priv-store:MtGbDlqRfc9d/YJelbP1EonSU64ABKVWJUMOcv5lmbs=" ];
   };
 
   inputs = {
@@ -20,8 +23,7 @@
     };
 
     prism = {
-      url = "github:mintylotl/prismcrack";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:Diegiwg/PrismLauncher-Cracked";
     };
   };
 
@@ -34,8 +36,8 @@
         config.allowUnfree = true;
       };
 
-      packages.x86_64-linux = nixpkgs_unstable.legacyPackages.${system};
-
+      packages.x86_64-linux = nixpkgs.legacyPackages.${system};
+      pkgsPath = nixpkgs.outPath;
     in {
       nixosConfigurations = {
         banana = nixpkgs.lib.nixosSystem {
@@ -46,6 +48,10 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.users.panda = import ./home.nix;
+
+	      home-manager.extraSpecialArgs = {
+	      	inherit pkgsPath;
+	      };
             }
           ];
           specialArgs = {

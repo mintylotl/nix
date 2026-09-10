@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  pkgsPath,
   ...
 }:
 let
@@ -65,8 +66,23 @@ in
 
   programs.git = {
     enable = true;
-    userName = "panda";
-    userEmail = "panda@proton.me";
+    settings = {
+      user.name = "panda";
+      user.email = "panda@proton.me";
+    };
+  };
+
+  nix.registry = {
+    nixos = {
+      from = {
+        id = "nixos";
+	type = "indirect";
+      };
+      to = {
+        type = "path";
+	path = pkgsPath;
+      };
+    };
   };
 
   home.stateVersion = "24.05";
