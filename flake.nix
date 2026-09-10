@@ -3,7 +3,7 @@
 
   nixConfig = {
     extra-experimental-features = "nix-command flakes";
-    trusted-users = [ "root" "panda" ];
+    trusted-users = [ "root" "panda" "jwm" ];
     max-jobs = 1;
     max-substitution-jobs = 1;
     cores = 3;
@@ -48,6 +48,7 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.users.panda = import ./home.nix;
+	      home-manager.users.jwm = import ./home_jwm.nix;
 
 	      home-manager.extraSpecialArgs = {
 	      	inherit pkgsPath;
