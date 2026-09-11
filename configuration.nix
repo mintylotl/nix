@@ -258,5 +258,5 @@ in
 
     #VK_ICD_FILENAMES = "${pkgs.mesa}/share/vulkan/icd.d/intel_icd.x86_64.json";
   };
-  system.stateVersion = "24.05";
+  system.stateVersion = "26.05";
 }

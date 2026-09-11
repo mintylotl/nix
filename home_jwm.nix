@@ -205,5 +205,5 @@ in
     style.package = pkgs.qt6Packages.qtstyleplugin-kvantum;
   };
 
-  home.stateVersion = "25.05";
+  home.stateVersion = "26.05";
 }
