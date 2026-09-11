@@ -4,9 +4,9 @@
   nixConfig = {
     extra-experimental-features = "nix-command flakes";
     trusted-users = [ "root" "panda" "jwm" ];
-    max-jobs = 1;
+    max-jobs = 2;
     max-substitution-jobs = 1;
-    cores = 3;
+    cores = 4;
 
     extra-substituters = [ "http://11.0.0.2:32999" ];
     extra-trusted-public-keys = [ "priv-store:MtGbDlqRfc9d/YJelbP1EonSU64ABKVWJUMOcv5lmbs=" ];
