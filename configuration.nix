@@ -8,6 +8,8 @@
 }:
 let
   HOME = "/home/panda";
+  HOME_JWM = "/home/jwm";
+  scriptsDir = "${HOME_JWM}/.scripts";
 in
 {
   # nixOS
@@ -25,10 +27,10 @@ in
     package = pkgs.nix;
     extraOptions = "experimental-features = nix-command flakes";
     settings = {
-      trusted-users = [ "panda" ];
+      trusted-users = [ "panda" "jwm" ];
       substituters = [ 
-      "http://11.0.0.2:32999"
       "https://cache.nixos.org"
+      #"http://11.0.0.2:32999"
       ];
       
       extra-trusted-public-keys = [ "priv-store:MtGbDlqRfc9d/YJelbP1EonSU64ABKVWJUMOcv5lmbs=" ];
@@ -74,7 +76,7 @@ in
 	#'';
       };
     };
-    kernelPackages = pkgs.linuxPackages_xanmod;
+    kernelPackages = pkgs.linuxPackages;
 
     kernelParams = [ 
       "module_blacklist=amdgpu"
@@ -107,11 +109,11 @@ in
   networking.hostName = "banana";
   networking.hosts = {
     "127.0.0.1" = [ "localhost" ];
-    "11.0.0.2" = [ "vault.tld" "jellyfin.srv" ];
+    "11.0.0.2" = [ "vault.tld" "jellyfin.srv" "komga.srv" ];
   };
 
   networking = {
-    wireless.enable = false;
+    wireless.enable = lib.mkDefault false;
     dhcpcd.enable = false;
     nftables.enable = true;
     networkmanager.enable = true;
@@ -142,6 +144,13 @@ in
           }
           {
             command = "/run/current-system/sw/bin/nixos-rebuild";
+            options = [
+              "SETENV"
+              "NOPASSWD"
+            ];
+          }
+          {
+            command = "${scriptsDir}/system/leds.sh";
             options = [
               "SETENV"
               "NOPASSWD"

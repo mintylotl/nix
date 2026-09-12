@@ -1,32 +1,33 @@
 { pkgs_unst, pkgs, config, lib, prism, ... }:
 let
   paks = pkgs;
-  py = paks.python312Packages;
-
-  custom-sddm-theme = pkgs.sddm-astronaut.override {
- 	embeddedTheme = "hyprland_kath";
-	themeConfig = {
-		Background = "${./resources/bg/sddm-lock.jpg}";
-		FontSize = "12";
-	};
-  };
+  py = paks.python314Packages;
 
 in {
-  nixpkgs = 
-  {
-  overlays = [
-    (final: prev: {
-      prismlauncherCracked = prism.packages.${pkgs.system}.prismlauncher;
-      sddm-astronaut = custom-sddm-theme;
-    })
-  ];
-  config = {
-  	permittedInsecurePackages = [ "intel-media-sdk-23.2.2" ];
+  nixpkgs = {
+    overlays = [
+      (final: prev: {
+        prismFix = prism.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+          prismlauncher-unwrapped =
+            (prism.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher-unwrapped.override {
+              extra-cmake-modules = pkgs.kdePackages.extra-cmake-modules;
+            }).overrideAttrs
+            (oldAttrs: {
+            nativeBuildInputs = (oldAttrs.nativeBuildInputs or [ ]) ++ [
+              pkgs.pkg-config
+            ];
+          });
+        };
+      })
+    ];
+    config = {
+      permittedInsecurePackages = [ "intel-media-sdk-23.2.2" ];
+    };
   };
-  };
+
   environment.systemPackages = with pkgs; [
     # General
-    neofetch
+    fastfetch
     zip
     imhex
     gzip
@@ -40,9 +41,6 @@ in {
     pkgs.anki-bin
     #pkgs.sddm-astronaut
 
-    xorg.xorgserver
-    xorg.xrandr
-
     stuntman
     gvfs
     simple-mtpfs
@@ -54,7 +52,6 @@ in {
     alsa-plugins
     alsa-firmware
     alsa-lib
-    xorg.xinit
     unrar
     alsa-tools
 
@@ -92,7 +89,6 @@ in {
     mpv
     busybox
     htop
-    neofetch
     speedcrunch
     openssl
 
@@ -100,7 +96,7 @@ in {
     protontricks
 
     # PrismLauncher Cracked
-    pkgs.prismlauncherCracked
+    prismFix
 
     fd
     ripgrep
@@ -112,7 +108,7 @@ in {
 
     # Python
     #System
-    python312
+    python314.out
     py.pip
 
     #Misc
@@ -141,7 +137,7 @@ in {
     mangohud
     # Programs
     #wineWowPackages.waylandFull
-    wineWowPackages.stableFull
+    wineWow64Packages.stableFull
     #wineWowPackages.unstableFull
     #pkgs.wineWowPackages.stagingFull
     winetricks

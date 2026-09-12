@@ -41,7 +41,7 @@
 
   fileSystems."/boot" =
     { 
-      device = "/dev/disk/by-uuid/4796-24D2";
+      device = "/dev/disk/by-uuid/8299-ADDF";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
     };
