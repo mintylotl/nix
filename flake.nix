@@ -13,8 +13,7 @@
   };
 
   inputs = {
-    # Specify the source of Home Manager and Nixpkgs.
-    #nixpkgs_unstable = { url = "github:nixos/nixpkgs?ref=nixos-unstable"; };
+    nixpkgs_unst = { url = "github:nixos/nixpkgs?ref=nixos-unstable"; };
     nixpkgs = { url = "github:nixos/nixpkgs?ref=nixos-26.05"; };
 
     home-manager = {
@@ -31,14 +30,14 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, prism, catpuccin, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, nixpkgs_unst, prism, catpuccin, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      #pkgs_unst = import nixpkgs_unstable {
-      #  system = system;
-      #  config.allowUnfree = true;
-      #};
+      pkgs_unst = import nixpkgs_unst {
+        system = system;
+        config.allowUnfree = true;
+      };
 
       packages.x86_64-linux = nixpkgs.legacyPackages.${system};
       pkgsPath = nixpkgs.outPath;
@@ -67,6 +66,7 @@
           ];
           specialArgs = {
             inherit inputs;
+	    inherit pkgs_unst;
 	    inherit prism;
           };
         };

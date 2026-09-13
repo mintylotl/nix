@@ -1,4 +1,4 @@
-{ pkgs, config, lib, prism, ... }:
+{ pkgs, config, lib, pkgs_unst, prism, ... }:
 let
   paks = pkgs;
   py = paks.python314Packages;
@@ -27,6 +27,7 @@ in {
 
   environment.systemPackages = with pkgs; [
     # General
+    pkgs_unst.bitwarden-desktop
     hyprpaper
     wl-clipboard
     cliphist

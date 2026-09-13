@@ -11,6 +11,12 @@ local mainMod = "SUPER"
 local shortcut_dir = HOME .. "/.programs/musicbee/shortcuts"
 local player = "tauon"
 
+local nord = {
+    frost = "rgb(88c0d0)",
+    blue = "rgb(81a1c1)",
+    polar = "rgb(3b4252)",
+}
+
 ------------------------------------------------------------
 -- Monitor / workspace
 ------------------------------------------------------------
@@ -75,6 +81,16 @@ hl.config({
         col = {
             active_border = "rgba(240FB480)",
             inactive_border = "rgba(595959aa)",
+        },
+
+
+      border_size = 2,
+        col = {
+	  active_border = {
+	    colors = { nord.frost, nord.blue },
+	    angle = 45,
+          },
+	  inactive_border = nord.polar,
         },
 
         layout = "master",
@@ -178,6 +194,8 @@ hl.on("hyprland.start", function()
 
     hl.exec_cmd("sleep 5s; hyprpaper")
     --hl.exec_cmd("fcitx5 -d")
+    
+    hl.exec_cmd("GDK_BACKEND=wayland GTK_ICON_THEME=Papirus-Dark thunar --daemon")
 end)
 
 ------------------------------------------------------------
@@ -468,7 +486,7 @@ hl.bind(
 hl.bind(
     mainMod .. " + E",
     exec(
-        'GDK_BACKEND="wayland" GTK_ICON_THEME="Papirus-Dark" pgrep thunar && thunar || thunar --daemon; thunar'
+        'GDK_BACKEND="wayland" thunar'
     )
 )
 
