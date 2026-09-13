@@ -187,7 +187,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(HOME .. "/.config/hypr/shuffle_bg.sh")
     hl.exec_cmd("sudo -E " .. SCRIPTS .. "/system/leds.sh &")
 
-    hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("sleep 5s; hyprpaper")
     --hl.exec_cmd("fcitx5 -d")
 end)
 
