@@ -3,7 +3,6 @@
 ------------------------------------------------------------
 -- Variables
 ------------------------------------------------------------
-
 local HOME = os.getenv("HOME")
 local SCRIPTS = HOME .. "/.scripts"
 local EMACS_DIR = HOME .. "/.emacs.d"
@@ -15,7 +14,6 @@ local player = "tauon"
 ------------------------------------------------------------
 -- Monitor / workspace
 ------------------------------------------------------------
-
 hl.monitor({
     output = "",
     mode = "1600x900@60",
@@ -32,7 +30,6 @@ hl.workspace_rule({
 ------------------------------------------------------------
 -- Environment
 ------------------------------------------------------------
-
 hl.env("GDK_BACKEND", "wayland,x11")
 hl.env("QT_QPA_PLATFORM", "wayland")
 
@@ -49,7 +46,6 @@ hl.env("XDG_SESSION_TYPE", "wayland")
 ------------------------------------------------------------
 -- Input
 ------------------------------------------------------------
-
 hl.config({
     input = {
         kb_layout = "us",
@@ -70,7 +66,6 @@ hl.config({
 ------------------------------------------------------------
 -- General
 ------------------------------------------------------------
-
 hl.config({
     general = {
         gaps_in = 3,
@@ -110,10 +105,7 @@ hl.config({
     },
 })
 
-------------------------------------------------------------
 -- Animations
-------------------------------------------------------------
-
 hl.curve("myBezier", {
     type = "bezier",
     points = {
@@ -165,10 +157,7 @@ hl.animation({
     bezier = "default",
 })
 
-------------------------------------------------------------
 -- Startup
-------------------------------------------------------------
-
 hl.on("hyprland.start", function()
     hl.exec_cmd("sleep 10s && systemctl --user start hyprpolkitagent")
     hl.exec_cmd("systemctl --user start xdg-desktop-portal-hyprland")
@@ -194,7 +183,6 @@ end)
 ------------------------------------------------------------
 -- Window rules
 ------------------------------------------------------------
-
 hl.window_rule({
     match = {
         class = "^org%.qbittorrent%.qBittorrent$",
@@ -311,7 +299,6 @@ hl.window_rule({
 ------------------------------------------------------------
 -- Keybind helpers
 ------------------------------------------------------------
-
 local function exec(command)
     return hl.dsp.exec_cmd(command)
 end
@@ -334,10 +321,7 @@ local function move_to_workspace_follow(id)
     })
 end
 
-------------------------------------------------------------
 -- Screenshots
-------------------------------------------------------------
-
 hl.bind(
     "Print",
     exec([[grim -l 4 -g "0,0 1600x900"]])
@@ -348,10 +332,7 @@ hl.bind(
     exec([[grim -l 8 -g "$(slurp)"]])
 )
 
-------------------------------------------------------------
 -- Editors
-------------------------------------------------------------
-
 hl.bind(
     mainMod .. " + O",
     exec("alacritty -e nvim ./")
@@ -372,10 +353,7 @@ hl.bind(
     exec('emacsclient -c -s "' .. EMACS_DIR .. '/emacflurry/mcflurry"')
 )
 
-------------------------------------------------------------
 -- Hyprland utilities
-------------------------------------------------------------
-
 hl.bind(
     mainMod .. " + N",
     hl.dsp.layout("orientationtop")
@@ -455,10 +433,7 @@ hl.bind(
     exec("rofi -show drun -width 65 -lines 15")
 )
 
-------------------------------------------------------------
 -- Audio
-------------------------------------------------------------
-
 hl.bind(
     "F7",
     exec("wpctl set-volume 57 5%-")
@@ -469,10 +444,7 @@ hl.bind(
     exec("wpctl set-volume 57 5%+")
 )
 
-------------------------------------------------------------
 -- Programs
-------------------------------------------------------------
-
 hl.bind(
     mainMod .. " + P",
     exec(shortcut_dir .. "/../launcher.sh")
@@ -496,14 +468,11 @@ hl.bind(
 hl.bind(
     mainMod .. " + E",
     exec(
-        'GDK_BACKEND="wayland" GTK_ICON_THEME="Papirus-Dark" thunar'
+        'GDK_BACKEND="wayland" GTK_ICON_THEME="Papirus-Dark" pgrep thunar && thunar || thunar --daemon; thunar'
     )
 )
 
-------------------------------------------------------------
 -- Media
-------------------------------------------------------------
-
 hl.bind(
     "End",
     exec("playerctl -p " .. player .. " play-pause")
@@ -529,10 +498,7 @@ hl.bind(
     exec("playerctl -p " .. player .. " previous")
 )
 
-------------------------------------------------------------
 -- Other
-------------------------------------------------------------
-
 hl.bind(
     mainMod .. " + R",
     move_to_workspace(7)
@@ -541,7 +507,6 @@ hl.bind(
 ------------------------------------------------------------
 -- Window focus
 ------------------------------------------------------------
-
 hl.bind(
     mainMod .. " + SHIFT + Left",
     hl.dsp.layout("orientationleft")
@@ -577,10 +542,7 @@ hl.bind(
     hl.dsp.window.bring_to_top()
 )
 
-------------------------------------------------------------
 -- Workspaces
-------------------------------------------------------------
-
 local workspaceKeys = {
     { key = "1", id = 1 },
     { key = "2", id = 2 },
@@ -607,7 +569,6 @@ end
 -- These are the physical number-row keycodes from the
 -- original configuration.
 ------------------------------------------------------------
-
 local physicalWorkspaceKeys = {
     { code = 87, id = 1 },
     { code = 88, id = 2 },
@@ -633,10 +594,7 @@ for _, ws in ipairs(physicalWorkspaceKeys) do
     )
 end
 
-------------------------------------------------------------
 -- Workspace cycling
-------------------------------------------------------------
-
 hl.bind(
     mainMod .. " + mouse_down",
     workspace("e+1")
@@ -647,10 +605,7 @@ hl.bind(
     workspace("e-1")
 )
 
-------------------------------------------------------------
 -- Mouse window control
-------------------------------------------------------------
-
 hl.bind(
     mainMod .. " + mouse:272",
     hl.dsp.window.drag()
