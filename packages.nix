@@ -1,4 +1,4 @@
-{ pkgs_unst, pkgs, config, lib, prism, ... }:
+{ pkgs, config, lib, prism, ... }:
 let
   paks = pkgs;
   py = paks.python314Packages;
@@ -38,6 +38,9 @@ in {
     tldr
     most
     less
+    
+    grim
+    slurp
 
     pkgs.anki-bin
     #pkgs.sddm-astronaut

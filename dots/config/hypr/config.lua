@@ -412,7 +412,7 @@ hl.bind(
 
 hl.bind(
     mainMod .. " + D",
-    exec("hyprctl dispatch centerwindow")
+    hl.dsp.window.center()
 )
 
 hl.bind(
@@ -460,12 +460,12 @@ hl.bind(
 
 hl.bind(
     "F7",
-    exec("wpctl set-volume 33 5%-")
+    exec("wpctl set-volume 57 5%-")
 )
 
 hl.bind(
     "F8",
-    exec("wpctl set-volume 33 5%+")
+    exec("wpctl set-volume 57 5%+")
 )
 
 ------------------------------------------------------------
