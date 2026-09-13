@@ -22,7 +22,7 @@
     };
 
     prism = {
-      url = "github:Diegiwg/PrismLauncher-Cracked";
+      url = "github:mintylotl/prismcrack";
     };
 
     catpuccin = {
