@@ -95,8 +95,24 @@
       source "''${ZINIT_HOME}/zinit.zsh"
       source "''${HOME}/.zmodules"
 
-      LS_COLORS=$(vivid generate tokyonight-storm)
+      LS_COLORS=$(vivid generate nord)
       bindkey -e
+
+      typeset -A ZSH_HIGHLIGHT_STYLES
+
+      ZSH_HIGHLIGHT_STYLES[command]='fg=#81A1C1'
+      ZSH_HIGHLIGHT_STYLES[builtin]='fg=#81A1C1'
+      ZSH_HIGHLIGHT_STYLES[function]='fg=#88C0D0'
+      ZSH_HIGHLIGHT_STYLES[alias]='fg=#8FBCBB'
+      ZSH_HIGHLIGHT_STYLES[precommand]='fg=#A3BE8C'
+      ZSH_HIGHLIGHT_STYLES[comment]='fg=#616E88'
+      ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#BF616A'
+      ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#B48EAD'
+      ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#A3BE8C'
+      ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#EBCB8B'
+      ZSH_HIGHLIGHT_STYLES[path]='fg=#8FBCBB'
+      ZSH_HIGHLIGHT_STYLES[globbing]='fg=#D08770'
+      ZSH_HIGHLIGHT_STYLES[default]='none'
 
       compinit
       zstyle ':completion:*' completer _complete _ignored _files
