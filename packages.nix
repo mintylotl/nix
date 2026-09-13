@@ -27,6 +27,8 @@ in {
 
   environment.systemPackages = with pkgs; [
     # General
+    hyprpaper
+    wl-clipboard
     cliphist
     fastfetch
     zip
