@@ -39,6 +39,10 @@
     ".config/hypr/sink.sh" = {
       source = ../dots/config/hypr/sink.sh;
     };
+    
+    ".config/hypr/shuffle_bg.sh" = {
+      source = ../dots/config/hypr/shuffle_bg.sh;
+    };
 
     ".config/hypr/xdp.sh" = {
       source = ../dots/config/hypr/xdp.sh;
