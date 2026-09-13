@@ -27,6 +27,7 @@ in {
 
   environment.systemPackages = with pkgs; [
     # General
+    cliphist
     fastfetch
     zip
     imhex
@@ -189,13 +190,55 @@ in {
   #};
 
   # Fonts
-  fonts.packages = with pkgs; [
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-    fira-code
-    fira-code-symbols
-    proggyfonts
-    font-awesome
-  ];
+  fonts = {
+    packages = with pkgs; [
+      noto-fonts
+      noto-fonts-cjk-sans
+      noto-fonts-cjk-serif
+      noto-fonts-color-emoji
+      
+      fira-code
+      fira-code-symbols
+      proggyfonts
+      font-awesome
+      
+      # Fallback
+      unifont
+    ];
+
+    fontconfig = {
+      useEmbeddedBitmaps = true;
+      localConf = ''
+        <alias>
+          <family>sans-serif</family>
+          <prefer>
+            <family>Noto Sans</family>
+            <family>Noto Color Emoji</family>
+          </prefer>
+        </alias>
+      '';
+
+      defaultFonts = {
+        emoji = [
+          "Noto Color Emoji"
+          "Unifont"
+        ];
+        sansSerif = [
+          "Noto Sans"
+          "Noto Sans CJK JP"
+          "Unifont"
+        ];
+        serif = [
+          "Noto Serif"
+          "Noto Serif CJK JP"
+          "Unifont"
+        ];
+        monospace = [
+          "Noto Sans Mono"
+          "Noto Sans Mono CJK JP"
+          "Unifont"
+        ];
+      };
+    };
+  };
 }

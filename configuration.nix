@@ -213,16 +213,33 @@ in
   };
 
   # Services
-  services.pipewire = {
-    enable = true;
 
-    wireplumber.enable = true;
+  programs = {
+    xfconf.enable = true;
+    thunar = {
+      enable = true;
+      plugins = with pkgs; [
+        thunar-archive-plugin # Requires an Archive manager like file-roller, ark, etc
+        thunar-volman
 
-    audio.enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    jack.enable = true;
+      ];
+    };
+  };
+  services = {
+    gvfs.enable = true; # Mount, trash, and other functionalities
+    tumbler.enable = true; # Thumbnail support for images
+    
+    pipewire = {
+      enable = true;
+
+      wireplumber.enable = true;
+
+      audio.enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      jack.enable = true;
+    };
   };
 
   # Securitay

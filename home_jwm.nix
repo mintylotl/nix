@@ -14,12 +14,7 @@ in
   home.homeDirectory = lib.mkForce "/home/jwm";
   home.preferXdgDirectories = true;
   home.enableNixpkgsReleaseCheck = false;
-
-  programs.home-manager = {
-    enable = true;
-    path = "/etc/nixos/home.nix";
-  };
-
+	
   imports = [
     ./home/xdg.nix
 
@@ -30,6 +25,14 @@ in
 
   home.sessionVariables = {
     NIXOS_OZONE_WL = 1;
+  };
+
+
+  programs = {
+    home-manager = {
+      enable = true;
+      path = "/etc/nixos/home_jwm.nix";
+    };
   };
 
   nix.registry = {
@@ -173,22 +176,28 @@ in
   gtk = {
     enable = true;
     
-    #theme = {
-    #  name = "Catppuccin-Macchiato-Standard-Mauve-Dark";
-    #  package = pkgs.catppuccin-gtk.override {
-    #    accents = [ "mauve" ];
-    #	size = "standard";
-    #	variant = "macchiato";
-    #  };
-    #};
+    theme = {
+      name = "Nordic";
+      package = pkgs.nordic;
+      #name = "Catppuccin-Macchiato-Standard-Mauve-Dark";
+      #package = pkgs.catppuccin-gtk.override {
+      #  accents = [ "mauve" ];
+   # 	size = "standard";
+   # 	variant = "latte";
+   #   };
+    };
 
-    gtk3.extraConfig = {
-      gtk-menu-images = true;
+    gtk3 = {
+      extraConfig = {
+        gtk-menu-images = true;
+        gtk-application-prefer-dark-theme = true;
+      };
     };
 	
     gtk4 = {
       extraConfig = {
         gtk-menu-images = true;
+      	gtk-application-prefer-dark-theme = true;
       };
     };
 
@@ -210,8 +219,8 @@ in
 
   catppuccin = {
     enable = true;
-    flavor = "macchiato";
-    accent = "mauve";
+    flavor = "frappe";
+    accent = "lavender";
     
     gtk = {
       icon.enable = false;
@@ -220,6 +229,7 @@ in
       enable = true;
       apply = true;
     };
+    alacritty.enable = false;
   };
   home.stateVersion = "26.05";
 }
