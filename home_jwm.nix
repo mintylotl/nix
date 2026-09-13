@@ -138,7 +138,7 @@ in
   };
   programs.rofi = {
     enable = true;
-    theme = ./config/dracula.rasi;
+    #theme = ./config/dracula.rasi;
     terminal = "${pkgs.alacritty}/bin/alacritty";
     package = pkgs.rofi;
   };
@@ -160,6 +160,7 @@ in
     portalPackage = pkgs.xdg-desktop-portal-hyprland;
   };
 
+  # THEMING
   home.pointerCursor = {
     x11.enable = true;
 
@@ -171,23 +172,27 @@ in
 
   gtk = {
     enable = true;
+    
+    #theme = {
+    #  name = "Catppuccin-Macchiato-Standard-Mauve-Dark";
+    #  package = pkgs.catppuccin-gtk.override {
+    #    accents = [ "mauve" ];
+    #	size = "standard";
+    #	variant = "macchiato";
+    #  };
+    #};
 
     gtk3.extraConfig = {
       gtk-menu-images = true;
     };
 	
     gtk4 = {
-      theme = null;
       extraConfig = {
         gtk-menu-images = true;
       };
     };
 
     cursorTheme.name = "BreezeX-RosePineDawn-Linux";
-    theme = {
-      package = pkgs.kdePackages.breeze-gtk;
-      name = "Breeze-Dark";
-    };
     iconTheme = {
       package = pkgs.papirus-icon-theme;
       name = "Papirus-Dark";
@@ -200,10 +205,21 @@ in
 
   qt = {
     enable = true;
-    platformTheme.name = "qtct";
     style.name = "kvantum";
-    style.package = pkgs.qt6Packages.qtstyleplugin-kvantum;
   };
 
+  catppuccin = {
+    enable = true;
+    flavor = "macchiato";
+    accent = "mauve";
+    
+    gtk = {
+      icon.enable = false;
+    };
+    kvantum = {
+      enable = true;
+      apply = true;
+    };
+  };
   home.stateVersion = "26.05";
 }

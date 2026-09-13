@@ -18,7 +18,7 @@ local player = "tauon"
 
 hl.monitor({
     output = "",
-    mode = "1920x1080@100",
+    mode = "1600x900@60",
     position = "0x0",
     scale = 1,
 })
@@ -187,15 +187,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("sudo -E " .. SCRIPTS .. "/system/leds.sh &")
 
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("fcitx5 -d")
-
-    hl.exec_cmd(
-        [[dconf write /org/gnome/desktop/interface/cursor-theme "'BreezeX-RosePineDawn-Linux'"]]
-    )
-
-    hl.exec_cmd(
-        [[dconf write /org/gnome/desktop/interface/gtk-theme "'Breeze-Dark'"]]
-    )
+    --hl.exec_cmd("fcitx5 -d")
 end)
 
 ------------------------------------------------------------
@@ -347,7 +339,7 @@ end
 
 hl.bind(
     "Print",
-    exec([[grim -l 4 -g "0,0 1920x1080"]])
+    exec([[grim -l 4 -g "0,0 1600x900"]])
 )
 
 hl.bind(

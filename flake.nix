@@ -14,7 +14,7 @@
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
-    nixpkgs_unstable = { url = "github:nixos/nixpkgs?ref=nixos-unstable"; };
+    #nixpkgs_unstable = { url = "github:nixos/nixpkgs?ref=nixos-unstable"; };
     nixpkgs = { url = "github:nixos/nixpkgs?ref=nixos-26.05"; };
 
     home-manager = {
@@ -25,16 +25,20 @@
     prism = {
       url = "github:Diegiwg/PrismLauncher-Cracked";
     };
+
+    catpuccin = {
+      url = "github:catppuccin/nix/release-26.05";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs_unstable, home-manager, prism, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, prism, catpuccin, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      pkgs_unst = import nixpkgs_unstable {
-        system = system;
-        config.allowUnfree = true;
-      };
+      #pkgs_unst = import nixpkgs_unstable {
+      #  system = system;
+      #  config.allowUnfree = true;
+      #};
 
       packages.x86_64-linux = nixpkgs.legacyPackages.${system};
       pkgsPath = nixpkgs.outPath;
@@ -47,8 +51,14 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.users.panda = import ./home.nix;
-	      home-manager.users.jwm = import ./home_jwm.nix;
+              
+	      home-manager.users.panda = import ./home.nix;
+	      home-manager.users.jwm = {
+	        imports = [ 
+		  ./home_jwm.nix
+		  catpuccin.homeModules.catppuccin
+		];
+	      };
 
 	      home-manager.extraSpecialArgs = {
 	      	inherit pkgsPath;
@@ -57,7 +67,6 @@
           ];
           specialArgs = {
             inherit inputs;
-            inherit pkgs_unst;
 	    inherit prism;
           };
         };
