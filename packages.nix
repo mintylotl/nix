@@ -5,21 +5,6 @@ let
 
 in {
   nixpkgs = {
-    overlays = [
-      (final: prev: {
-        prismFix = prism.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
-          prismlauncher-unwrapped =
-            (prism.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher-unwrapped.override {
-              extra-cmake-modules = pkgs.kdePackages.extra-cmake-modules;
-            }).overrideAttrs
-            (oldAttrs: {
-            nativeBuildInputs = (oldAttrs.nativeBuildInputs or [ ]) ++ [
-              pkgs.pkg-config
-            ];
-          });
-        };
-      })
-    ];
     config = {
       permittedInsecurePackages = [ "intel-media-sdk-23.2.2" ];
     };
@@ -103,7 +88,7 @@ in {
     protontricks
 
     # PrismLauncher Cracked
-    prismFix
+    prism.packages."${pkgs.stdenv.hostPlatform.system}".prismlauncher
 
     fd
     ripgrep

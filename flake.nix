@@ -42,6 +42,7 @@
       packages.x86_64-linux = nixpkgs.legacyPackages.${system};
       pkgsPath = nixpkgs.outPath;
     in {
+      packages.x86_64-linux.prismlauncher = prism.packages.${system}.default;
       nixosConfigurations = {
         banana = nixpkgs.lib.nixosSystem {
           modules = [
