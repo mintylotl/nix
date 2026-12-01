@@ -164,6 +164,10 @@
     };
   };
 
+  # Services
+  services = {
+    ssh-agent.enable = true;
+  };
   # Hyprland
   wayland.windowManager.hyprland = {
     enable = true;

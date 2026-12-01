@@ -50,7 +50,7 @@
       alias lday="timew day from now - 20:00"
       alias resume="timew continue && timew join @2 @1"
       alias fetch="fetcher.sh"
-      alias emacsc="emacsclient -c -a emacs -s "$HOME"/.doom.d/emacflurry/mcflurry"
+      alias emacsc="emacsclient -c -a emacs -ts "$HOME"/.doom.d/emacflurry/mcflurry"
       alias emacst="emacsclient -ca emacs -ts "$HOME"/.doom.d/emacflurry/mcflurry"
       alias garb="sudo $SCRIPTS_DIR/system/nixosgarbage.sh 1"
       alias garbBige="sudo $SCRIPTS_DIR/system/nixosgarbage.sh 0"
@@ -80,7 +80,7 @@
         RPROMPT="%F{8}%D{%H:%M:%S}%f"
       }
 
-      PATH="$HOME/.cargo/bin:$HOME/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:$SCRIPTS_DIR/scripts:$HOME/.local/bin:$HOME/.config/emacs/bin:$PATH"
+      PATH="$HOME/.cargo/bin:$HOME/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:$SCRIPTS_DIR/scripts:$HOME/.local/bin:$HOME/.emacs.d/bin:$PATH"
       PURE_PROMPT_SYMBOL='❯'
       PURE_GIT_PULL=1
       PURE_GIT_UNTRACKED_DIRTY=1

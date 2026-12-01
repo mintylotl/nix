@@ -51,7 +51,7 @@
 
   zramSwap = {
     enable = true;
-    memoryPercent = 6;
+    memoryMax = 720 * 1024 * 1024;
   };
 
   hardware.alsa.enablePersistence = true;
@@ -60,7 +60,6 @@
     enable = true;
     powerOnBoot = false;
   };
-
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

@@ -94,6 +94,7 @@ hl.config({
     },
     misc = {
         enable_anr_dialog = false,
+	initial_workspace_tracking = 0,
     },
 })
 
@@ -243,7 +244,7 @@ hl.bind(mainMod .. " + Print", exec([[grim -l 8 -g "$(slurp)"]]))
 hl.bind(mainMod .. " + O", exec("alacritty -e nvim ./"))
 hl.bind(mainMod .. " + I", exec("alacritty -e nvim ./newfilevim"))
 hl.bind(mainMod .. " + A", exec("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
-hl.bind(mainMod .. " + Z", exec('emacsclient -c -s "' .. EMACS_DIR .. '/emacflurry/mcflurry"'))
+hl.bind(mainMod .. " + Z", exec('emacsclient -nc -s "' .. EMACS_DIR .. '/emacflurry/mcflurry"'))
 
 ------------------------------------------------------------
 -- Hyprland utilities
