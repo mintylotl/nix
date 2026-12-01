@@ -14,7 +14,7 @@ let
 in
 {
   environment.systemPackages = with pkgs; [
-    pkgs.nur.repos.ilyasturki.citron-neo
+    #pkgs.nur.repos.ilyasturki.citron-neo
     prism.packages."${pkgs.stdenv.hostPlatform.system}".prismlauncher
     typescript-language-server
     typescript
@@ -22,6 +22,7 @@ in
     vtsls
     zsh
     bash
+    gnupg
 
     pkgs.tree-sitter-grammars.tree-sitter-typescript
     pkgs.tree-sitter-grammars.tree-sitter-tsx
@@ -221,7 +222,7 @@ in
 
     # System Utilities
     discord
-    bitwarden-desktop
+    bleed.bitwarden-desktop
     git
 
     #makemkv
@@ -383,7 +384,7 @@ in
 
   services.vaultwarden = {
     enable = true;
-    package = pkgs_bleeding.vaultwarden;
+    package = bleed.vaultwarden;
     environmentFile = "/system/programs/Vaultwarden/env.env";
     #config = "";
     dbBackend = "sqlite";
