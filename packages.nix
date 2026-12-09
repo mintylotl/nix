@@ -177,7 +177,8 @@ in
     speedcrunch
     openssl
 
-    bleed.lutris-unwrapped
+    bleed.lutris
+    #lutris-unwrapped
     bleed.protonplus
     bleed.protontricks
 
