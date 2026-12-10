@@ -4,8 +4,6 @@
   nixConfig = {
     experimental-features = "nix-command flakes";
     trusted-users = "jwm";
-    max-jobs = 3;
-    max-substitution-jobs = 1;
     cores = 5;
 
     extra-substituters = [

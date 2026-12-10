@@ -56,16 +56,16 @@
         path = pkgsPath;
       };
     };
-    #nixosBleed = {
-    #  from = {
-    #    id = "nixosbleed";
-    #    type = "indirect";
-    #  };
-    #  to = {
-    #    type = "path";
-    #    path = pkgsPath_bleeding;
-    #  };
-    #};
+    nixosBleed = {
+      from = {
+        id = "nixosbleed";
+        type = "indirect";
+      };
+      to = {
+        type = "path";
+        path = pkgsPath_bleeding;
+      };
+    };
   };
 
   home.file = {
@@ -150,7 +150,9 @@
     rofi = {
       enable = true;
       terminal = "${pkgs.alacritty}/bin/alacritty";
+      theme = config/dracula.rasi;
       package = pkgs.rofi;
+
     };
 
     git = {
@@ -229,7 +231,7 @@
       enable = true;
       apply = true;
     };
-    rofi.enable = true;
+    rofi.enable = false;
     alacritty.enable = false;
   };
 
