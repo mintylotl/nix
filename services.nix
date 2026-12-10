@@ -3,10 +3,11 @@
   systemd = {
     services = {
       mc = {
+        enable = true;
         description = "A service for running the Minecraft Server (1.21.11)";
         after = [ "network-online.target" ];
         requires = [ "network-online.target" ];
-        wantedBy = [ "multi-user.target" ];
+        wantedBy = [ ];
         path = [ pkgs.wireguard-tools ];
 
         serviceConfig = {
