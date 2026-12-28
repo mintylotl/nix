@@ -272,8 +272,8 @@ hl.bind(mainMod .. " + SPACE", exec("rofi -show drun -width 65 -lines 15"))
 ------------------------------------------------------------
 -- Audio
 ------------------------------------------------------------
-hl.bind("F7", exec("wpctl set-volume 33 5%-"))
-hl.bind("F8", exec("wpctl set-volume 33 5%+"))
+hl.bind("F7", exec("wpctl set-volume @DEFAULT_SINK@ 5%-"))
+hl.bind("F8", exec("wpctl set-volume @DEFAULT_SINK@ 5%+"))
 
 ------------------------------------------------------------
 -- Programs
