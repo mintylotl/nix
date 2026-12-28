@@ -11,17 +11,17 @@ local mainMod = "SUPER"
 local shortcut_dir = HOME .. "/.programs/musicbee/shortcuts"
 local player = "tauon"
 
-local accent = {
-    pink = "rgb(f5c2e7)",
-    mauve = "rgb(cba6f7)",
-    inactive = "rgb(45475a)",
+local nord = {
+    frost = "rgb(88c0d0)",
+    blue = "rgb(81a1c1)",
+    polar = "rgb(3b4252)",
 }
 ------------------------------------------------------------
 -- Monitor / workspace
 ------------------------------------------------------------
 hl.monitor({
     output = "",
-    mode = "1920x1080@100",
+    mode = "1600x900@60",
     position = "0x0",
     scale = 1,
 })
@@ -67,11 +67,11 @@ hl.config({
       border_size = 2,
 
       col = {
-        active_border = {
-          colors = { accent.pink, accent.mauve },
-          angle = 45,
-        },
-        inactive_border = accent.inactive,
+          active_border = {
+	      colors = { nord.frost, nord.blue },
+-             angle = 45,
+-         },
+          inactive_border = nord.inactive,
       },
 
       layout = "master",
@@ -235,7 +235,7 @@ end
 ------------------------------------------------------------
 -- Screenshots
 ------------------------------------------------------------
-hl.bind("Print", exec([[grim -l 4 -g "0,0 1920x1080"]]))
+hl.bind("Print", exec([[grim -l 4 -g "0,0 1600x900"]]))
 hl.bind(mainMod .. " + Print", exec([[grim -l 8 -g "$(slurp)"]]))
 
 ------------------------------------------------------------
@@ -250,7 +250,6 @@ hl.bind(mainMod .. " + Z", exec('emacsclient -nc -s "' .. EMACS_DIR .. '/emacflu
 -- Hyprland utilities
 ------------------------------------------------------------
 hl.bind(mainMod .. " + N", hl.dsp.layout("orientationtop"))
--- Preserve the old 'hyprctl kill' behavior (interactive window kill mode).
 hl.bind(mainMod .. " + K", exec("hyprctl kill"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.set_prop({ prop = "pin", value = "toggle" }))
 hl.bind(mainMod .. " + W", hl.dsp.window.float())
