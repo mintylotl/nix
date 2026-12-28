@@ -7,9 +7,9 @@
   ...
 }:
 let
-  HOME = "/home/panda";
-  HOME_JWM = "/home/jwm";
-  scriptsDir = "${HOME_JWM}/.scripts";
+  homePanda = "/home/panda";
+  homeDir = "/home/jwm";
+  scriptsDir = $(homeDir}/.scripts;
 in
 {
   # nixOS
@@ -150,7 +150,7 @@ in
             ];
           }
           {
-            command = "${scriptsDir}/system/leds.sh";
+            command = "${homeDir}/.scripts/system/leds.sh";
             options = [
               "SETENV"
               "NOPASSWD"

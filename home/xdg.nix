@@ -6,7 +6,7 @@
   ...
 }:
 let
-  HOME = "/home/jwm";
+  homeDir = "/home/jwm";
 in
 {
   # Home Stuff
@@ -47,10 +47,10 @@ in
       };
     };
 
-    configHome = "${HOME}/.config";
-    cacheHome = "${HOME}/.cache";
-    dataHome = "${HOME}/.local/share";
-    stateHome = "${HOME}/.local/state";
+    configHome = "${homeDir}/.config";
+    cacheHome = "${homeDir}/.cache";
+    dataHome = "${homeDir}/.local/share";
+    stateHome = "${homeDir}/.local/state";
 
     userDirs.createDirectories = false;
 
@@ -81,7 +81,7 @@ in
         icon = "emacs";
         type = "Application";
         exec = ''
-          emacsclient --alternate-editor= -s "${HOME}/.doom.d/emacflurry/mcflurry" -c %F
+          emacsclient --alternate-editor= -s "${homeDir}/.doom.d/emacflurry/mcflurry" -c %F
         '';
 
         terminal = false;
@@ -99,7 +99,7 @@ in
         #actions."new-window" = {
         #  name = "New Frame";
         #  exec = ''
-        #    emacsclient --alternate-editor= -s "${HOME}/.emacs.d/emacflurry/mcflurry" -c %F
+        #    emacsclient --alternate-editor= -s "${homeDir}/.emacs.d/emacflurry/mcflurry" -c %F
         #  '';
         #};
       };

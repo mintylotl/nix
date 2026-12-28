@@ -2,7 +2,6 @@
 let
   paks = pkgs;
   py = paks.python314Packages;
-
 in {
   nixpkgs = {
     config = {

@@ -49,9 +49,9 @@
   hardware.enableAllFirmware = true;
 
   zramSwap = {
-    enable = false;
+    enable = true;
     algorithm = "zstd";
-    memoryMax = 0;
+    memoryMax = 720 * 1024 * 1024;
     priority = 100;
   };
 

@@ -6,6 +6,11 @@
     extraPackages = with pkgs; [
       intel-media-driver
       libvdpau-va-gl
+      vulkan-loader
+    ];
+    extraPackages32 = with pkgs.pkgsi686Linux; [
+      intel-media-driver
+      vulkan-loader
     ];
   };
 

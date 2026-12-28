@@ -6,9 +6,6 @@
   inputs,
   ...
 }:
-let
-  HOME = "/home/jwm";
-in
 {
   home.username = "jwm";
   home.homeDirectory = lib.mkForce "/home/jwm";
