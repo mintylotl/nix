@@ -9,7 +9,7 @@
 let
   homePanda = "/home/panda";
   homeDir = "/home/jwm";
-  scriptsDir = $(homeDir}/.scripts;
+  scriptsDir = "$(homeDir}/.scripts";
 in
 {
   # nixOS

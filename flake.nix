@@ -52,10 +52,10 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               
-	      home-manager.users.panda = import ./home.nix;
+	      home-manager.users.panda = import ./home_panda.nix;
 	      home-manager.users.jwm = {
 	        imports = [ 
-		  ./home_jwm.nix
+		  ./home.nix
 		  catpuccin.homeModules.catppuccin
 		];
 	      };

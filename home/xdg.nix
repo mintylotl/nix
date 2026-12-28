@@ -6,14 +6,14 @@
   ...
 }:
 let
-  homeDir = "/home/jwm";
+  HOME = "/home/jwm";
 in
 {
   # Home Stuff
   xdg = {
     enable = true;
 
-    mime.enable = false;
+    mime.enable = true;
     mimeApps.enable = false;
 
     #configFile."mimeapps.list".force = true;
@@ -26,14 +26,13 @@ in
         xdg-desktop-portal-wlr
       ];
 
-      configPackages = with pkgs; [ firefox-devedition ];
       config.common = {
         default = [
           "hyprland"
           "wlr"
           "gtk"
         ];
-        "org.freedesktop.portal.OpenURI" = [ "firefox-developer-edition" ];
+        "org.freedesktop.portal.OpenURI" = [ "firefox-devedition" ];
       };
       config.Hyprland = {
         "org.freedesktop.impl.portal.ScreenCast" = "hyprland.portal";
@@ -47,10 +46,10 @@ in
       };
     };
 
-    configHome = "${homeDir}/.config";
-    cacheHome = "${homeDir}/.cache";
-    dataHome = "${homeDir}/.local/share";
-    stateHome = "${homeDir}/.local/state";
+    configHome = "${HOME}/.config";
+    cacheHome = "${HOME}/.cache";
+    dataHome = "${HOME}/.local/share";
+    stateHome = "${HOME}/.local/state";
 
     userDirs.createDirectories = false;
 
@@ -81,7 +80,7 @@ in
         icon = "emacs";
         type = "Application";
         exec = ''
-          emacsclient --alternate-editor= -s "${homeDir}/.doom.d/emacflurry/mcflurry" -c %F
+          emacsclient --alternate-editor= -cs "${HOME}/.doom.d/emacflurry/mcflurry" %F
         '';
 
         terminal = false;
@@ -99,15 +98,10 @@ in
         #actions."new-window" = {
         #  name = "New Frame";
         #  exec = ''
-        #    emacsclient --alternate-editor= -s "${homeDir}/.emacs.d/emacflurry/mcflurry" -c %F
+        #    emacsclient --alternate-editor= -s "${HOME}/.emacs.d/emacflurry/mcflurry" -c %F
         #  '';
         #};
       };
     };
-
-  };
-  programs.firefox = {
-    enable = true;
-    package = pkgs.firefox-devedition;
   };
 }
