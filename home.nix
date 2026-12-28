@@ -22,13 +22,6 @@ in
 
   home.sessionVariables = {
     NIXOS_OZONE_WL = "1";
-    LD_LIBRARY_PATH = lib.makeLibraryPath (
-      with pkgs;
-      [
-        mesa
-        driversi686Linux.mesa
-      ]
-    );
   };
 
   home.file = {
