@@ -125,12 +125,14 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    hl.exec_cmd("sh -c 'sleep 2s && wl-clip-persist --clipboard regular'")
     hl.exec_cmd(HOME .. "/.config/hypr/sink.sh")
     hl.exec_cmd(HOME .. "/.config/hypr/shuffle_bg.sh && hyprpaper")
     hl.exec_cmd("sudo -E " .. SCRIPTS .. "/system/leds.sh &")
     hl.exec_cmd("fcitx5 -d")
-    hl.exec_cmd([[dconf write /org/gnome/desktop/interface/cursor-theme "'BreezeX-RosePineDawn-Linux'"]])
-    hl.exec_cmd([[dconf write /org/gnome/desktop/interface/gtk-theme "'Breeze-Dark'"]])
+    --hl.exec_cmd([[dconf write /org/gnome/desktop/interface/cursor-theme "'BreezeX-RosePineDawn-Linux'"]])
+    --hl.exec_cmd([[dconf write /org/gnome/desktop/interface/gtk-theme "'Breeze-Dark'"]])
     hl.exec_cmd("GDK_BACKEND=wayland GTK_ICON_THEME=Papirus-Dark thunar --daemon")
 end)
 
@@ -138,6 +140,13 @@ end)
 -- Window rules
 -- Use regex escapes in Lua strings: long-bracket strings preserve '\.'
 ------------------------------------------------------------
+hl.workspace_rule({ workspace = "12", monitor = "SUNSHINE", default = true })
+hl.window_rule({
+    match = { class = "gamescope" },
+    workspace = "12",
+    fullscreen = true,
+})
+
 hl.window_rule({
     match = { class = [[^org\.qbittorrent\.qBittorrent$]] },
     workspace = "8 silent",

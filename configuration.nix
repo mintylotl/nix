@@ -89,6 +89,7 @@ in
   boot.binfmt.emulatedSystems = [
     "aarch64-linux"
     "riscv64-linux"
+    "armv7l-linux"
   ];
   boot = {
     kernelPackages = pkgs.linuxPackages;
@@ -144,12 +145,16 @@ in
   };
 
   # NETWORKING
+  networking.dhcpcd.enable = true;
+  services.resolved.enable = false;
+  networking.resolvconf.enable = true;
   networking.networkmanager = {
     enable = true;
-    dns = "none";
+    dns = "default"; # Lets NM write/update /etc/resolv.conf via resolvconf
   };
-  networking.wireless.enable = true; # Enables wireless through wpa_supplicant
 
+  #networking.wireless.enable = true; # Enables wireless through wpa_supplicant
+  #networking.nftables.enable = false;
   networking.firewall = {
     # IPtables
     enable = false;
@@ -167,7 +172,7 @@ in
     ];
   };
 
-  networking.nameservers = [ "127.0.0.1" ];
+  #networking.nameservers = [ "127.0.0.1" ];
   networking.hostName = "cabbage";
   networking.hosts = {
     "127.0.0.1" = [
@@ -179,13 +184,6 @@ in
     "11.0.0.2" = [ "vault.tld" ];
   };
   networking.interfaces.enp42s0.macAddress = "2C:F0:5D:E5:E2:E1";
-  networking.interfaces.enp42s0.useDHCP = true;
-
-  networking.dhcpcd.enable = false;
-  networking.resolvconf.enable = true;
-  networking.nftables.enable = false;
-
-  services.resolved.enable = false;
 
   time.timeZone = "Africa/Johannesburg";
 
@@ -320,7 +318,7 @@ in
     enable = false;
     enableSSHSupport = true;
   };
-  
+
   # Services
   services.pipewire = {
     enable = true;

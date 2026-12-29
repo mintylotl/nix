@@ -19,9 +19,11 @@
 
   services.displayManager.sddm = {
     enable = lib.mkForce false;
+    #wayland.enable = true;
   };
 
   services.desktopManager.plasma6.enable = true;
+  services.displayManager.plasma-login-manager.enable = true;
 
   hardware.nvidia = {
     modesetting.enable = true;

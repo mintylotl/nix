@@ -39,7 +39,10 @@
   #  };
   #};
 
-  services.emacs.enable = false;
+  services = {
+    emacs.enable = false;
+    ssh-agent.enable = true;
+  };
   programs = {
     firefox = {
       enable = true;

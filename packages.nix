@@ -263,6 +263,7 @@ in
     grim
     slurp
     hyprpaper
+    wl-clip-persist
     wl-clipboard
     cliphist
     telegram-desktop
@@ -336,6 +337,11 @@ in
   };
 
   # Services
+  services.sunshine = {
+    enable = true;
+    autoStart = false;
+    capSysAdmin = true;
+  };
   services.seatd.enable = true;
   services.vsftpd.enable = true;
   services.openssh = {
@@ -366,9 +372,7 @@ in
 
       # Upstream DNS servers
       server = [
-        "8.8.8.8"
-        "9.9.9.9"
-        "11.0.0.254"
+        "10.0.0.254"
       ];
 
       address = [

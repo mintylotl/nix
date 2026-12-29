@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-
+# DEPENDS: curl, gocryptfs
+#
+# Usage:
+# $http_crypt.sh <id> <code>
+#
 # Codes:
 # id is the array key used for the fs
 #
-# id + 1 = unmount fs
-# id + no argument = mount fs
-# 0 / no argument = mount all defined dirs (fs)
+# no argument = mount fs
+# 1 = unmount specified fs
 # 3 = unmount all defined dirs
+# 0 / no argument = mount all defined dirs (fs)
 # 4 = Server Status Report
 
 declare -A mountPoints
