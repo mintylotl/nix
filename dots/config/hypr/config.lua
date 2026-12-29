@@ -67,11 +67,11 @@ hl.config({
       border_size = 2,
 
       col = {
-          active_border = {
-	      colors = { nord.frost, nord.blue },
--             angle = 45,
--         },
-          inactive_border = nord.inactive,
+         active_border = {
+	     colors = { nord.frost, nord.blue },
+             angle = 45,
+         },
+         inactive_border = nord.inactive,
       },
 
       layout = "master",

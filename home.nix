@@ -183,17 +183,6 @@
 
   gtk = {
     enable = true;
-    
-    theme = {
-      name = "Nordic";
-      package = pkgs.nordic;
-      #name = "Catppuccin-Macchiato-Standard-Mauve-Dark";
-      #package = pkgs.catppuccin-gtk.override {
-      #  accents = [ "mauve" ];
-   # 	size = "standard";
-   # 	variant = "latte";
-   #   };
-    };
 
     gtk3 = {
       extraConfig = {
